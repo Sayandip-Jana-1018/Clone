@@ -683,22 +683,28 @@
       border: 1px solid #cbd5e1;
       background: #f1f5f9;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
     }
 
-    .photo-placeholder svg {
-      width: 55%;
-      height: 55%;
+    .photo-placeholder input {
+      display: none;
     }
 
-    .photo-placeholder span {
-      font-size: clamp(2.8px, 0.65vw, 6.5px);
-      font-weight: 700;
-      color: #64748b;
-      margin-top: 1px;
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .photo-placeholder img[hidden] {
+      display: none;
     }
 
     .barcode-wrap {
@@ -867,26 +873,42 @@
   <section id="page-login" class="page-view active" aria-label="Demo Login Page">
     <div class="login-shell">
       <header class="login-brand">
-        <div class="logo-circle-placeholder" title="Placeholder logo">
-          <svg width="62" height="62" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="28" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3 3" />
-            <circle cx="32" cy="32" r="19" fill="#f3f4f6" stroke="#ef8d32" stroke-width="2" />
-            <path d="M32 16L36.5 27.5H48L38.75 34.5L42.25 46L32 39L21.75 46L25.25 34.5L16 27.5H27.5L32 16Z" fill="#1f2937" opacity="0.85" />
+        <div class="logo-circle-placeholder" title="UMS University Management System">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="#fff" stroke="#202020" stroke-width="1.2"/>
+            <circle cx="32" cy="32" r="23" fill="#ef7d20"/>
+            <clipPath id="sealClipLogin"><circle cx="32" cy="32" r="23"/></clipPath>
+            <g clip-path="url(#sealClipLogin)" fill="#202020">
+              <path d="M8 46L29 9H35L12 50Z"/>
+              <path d="M15 50L38 9H43L20 55Z"/>
+              <path d="M24 55L48 10H54L31 59Z"/>
+            </g>
+            <defs>
+              <path id="sealTopLogin" d="M10 32A22 22 0 0 1 54 32"/>
+              <path id="sealBottomLogin" d="M54 32A22 22 0 0 1 10 32"/>
+            </defs>
+            <text fill="#202020" font-family="Arial,sans-serif" font-size="5.4" letter-spacing="1.1">
+              <textPath href="#sealTopLogin" startOffset="50%" text-anchor="middle">UNIVERSITY</textPath>
+            </text>
+            <text fill="#202020" font-family="Arial,sans-serif" font-size="5.4" letter-spacing="1.1">
+              <textPath href="#sealBottomLogin" startOffset="50%" text-anchor="middle">MANAGEMENT SYSTEM</textPath>
+            </text>
           </svg>
         </div>
 
         <div class="wordmark-row">
           <div class="wordmark-abbr">
             <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="margin-right:3px;flex-shrink:0;">
-              <polygon points="14,4 26,11 14,18 2,11" fill="#1f1f1f"/>
-              <path d="M7,14.2V19.2C7,19.2 10,22 14,22C18,22 21,19.2 21,19.2V14.2" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round"/>
-              <line x1="25" y1="11.5" x2="25" y2="20" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M2 21V10L7 7V21Z" fill="#111827"/>
+              <path d="M8 21V6L14 3V21Z" fill="#ef7d20"/>
+              <path d="M15 21V10L21 7V21Z" fill="#111827"/>
+              <path d="M22 21V13L26 11V21Z" fill="#ef7d20"/>
             </svg>
-            <span class="hl">P</span><span>F</span><span style="font-size:32px;font-weight:800;">S</span>
+            <span>U</span><span class="hl">M</span><span style="font-size:32px;font-weight:800;">S</span>
           </div>
           <div class="wordmark-sub">
-            <div class="line-top">CAMPUS</div>
-            <div class="line-bot">DEMO MANAGEMENT</div>
+            <div class="line-top">UNIVERSITY</div>
+            <div class="line-bot">MANAGEMENT SYSTEM</div>
           </div>
         </div>
       </header>
@@ -981,29 +1003,33 @@
     <header class="portal-header">
       <div class="header-logo-box">
         <div class="header-logo-circle" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" fill="#f3f4f6" stroke="#ef8d32" stroke-width="1.5" />
-            <path d="M12 6L13.8 10.2H18L14.5 12.7L15.8 17L12 14.3L8.2 17L9.5 12.7L6 10.2H10.2L12 6Z" fill="#1f2937" />
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" fill="#fff" stroke="#202020" stroke-width="1.2"/>
+            <circle cx="32" cy="32" r="23" fill="#ef7d20"/>
+            <clipPath id="sealClipHeader"><circle cx="32" cy="32" r="23"/></clipPath>
+            <g clip-path="url(#sealClipHeader)" fill="#202020">
+              <path d="M8 46L29 9H35L12 50Z"/>
+              <path d="M15 50L38 9H43L20 55Z"/>
+              <path d="M24 55L48 10H54L31 59Z"/>
+            </g>
+            <defs>
+              <path id="sealTopHeader" d="M10 32A22 22 0 0 1 54 32"/>
+              <path id="sealBottomHeader" d="M54 32A22 22 0 0 1 10 32"/>
+            </defs>
+            <text fill="#202020" font-family="Arial,sans-serif" font-size="5.4" letter-spacing="1.1">
+              <textPath href="#sealTopHeader" startOffset="50%" text-anchor="middle">UNIVERSITY</textPath>
+            </text>
+            <text fill="#202020" font-family="Arial,sans-serif" font-size="5.4" letter-spacing="1.1">
+              <textPath href="#sealBottomHeader" startOffset="50%" text-anchor="middle">MANAGEMENT SYSTEM</textPath>
+            </text>
           </svg>
         </div>
-        <div class="header-logo-text">
-          Meridian<br />Valley<br />Institute
-        </div>
+        <div class="header-logo-text">University<br />Management<br />System</div>
       </div>
 
       <div class="header-wordmark">
-        <span class="header-wm-big">PFS</span>
-        <span class="header-wm-sub">CAMPUS DEMO<br />LAYOUT SYSTEM</span>
-      </div>
-
-      <div class="header-swatches" aria-hidden="true">
-        <span class="swatch-dot" style="background:#2563eb;"></span>
-        <span class="swatch-dot" style="background:#059669;"></span>
-        <span class="swatch-dot" style="background:#d97706;"></span>
-        <span class="swatch-dot" style="background:#7c3aed;"></span>
-        <span class="swatch-dot" style="background:#dc2626;"></span>
-        <span class="swatch-dot" style="background:#0891b2;"></span>
-        <span class="swatch-dot" style="background:#db2777;"></span>
+        <span class="header-wm-big">UMS</span>
+        <span class="header-wm-sub">UNIVERSITY<br />MANAGEMENT SYSTEM</span>
       </div>
     </header>
 
@@ -1030,7 +1056,6 @@
     </nav>
 
     <div class="gold-divider"></div>
-    <div class="section-strip">Hostel Leave Slip (Sample Demo)</div>
 
     <div class="slip-stage">
       <button type="button" class="side-float-tab" id="side-hub-btn" aria-label="Sample Hub Tab">
@@ -1043,21 +1068,16 @@
       </button>
 
       <article class="slip-card">
-        <div class="slip-watermark" aria-hidden="true">SAMPLE DEMO</div>
-
         <div class="slip-head-grid">
           <div class="slip-head-center">
-            <div class="slip-uni-name">Meridian Valley Institute</div>
-            <div class="slip-doc-title">Sample Leave Pass Template</div>
-            <div class="slip-doc-type">Day Leave (Demo)</div>
+            <div class="slip-uni-name">Lovely Professional University</div>
+            <div class="slip-doc-title">Leave Pass</div>
+            <div class="slip-doc-type">Day Extended Leave</div>
           </div>
 
-          <div class="photo-placeholder" aria-label="Profile Photo Placeholder">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.6">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
-            </svg>
-            <span>PHOTO</span>
+          <div class="photo-placeholder" aria-label="Student profile photo">
+            <input id="profile-photo-input" type="file" accept="image/*" />
+            <img id="profile-photo-preview" src="profile-photo.jpg" alt="Student profile photo" />
           </div>
         </div>
 
@@ -1068,35 +1088,36 @@
         <div class="details-grid">
           <div class="dt-label">Leave Id</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">900101</div>
+          <div class="dt-value">5588678</div>
 
           <div class="dt-label">Leave Code</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">461256</div>
+          <div class="dt-value">384599</div>
 
           <div class="dt-label">Reg. ID</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">461256</div>
+          <div class="dt-value">12308059</div>
 
           <div class="dt-label">Name</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">Alex Rivera (Sample)</div>
+          <div class="dt-value">Sayandip Jana</div>
 
           <div class="dt-label">Date of Apply</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">01 Jan 2020 Time - 10:30AM</div>
+          <div class="dt-value">25 Dec 2026 Time - 10:30AM</div>
 
           <div class="dt-label">Date of Leaving</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">01 Jan 2020 Time - 11:00AM</div>
+          <div class="dt-value">25 Dec 2026 Time - 11:14AM</div>
 
           <div class="dt-label">Date of Return</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">01 Jan 2020 Time - 9:45PM</div>
+          <div class="dt-value">25 Dec 2026 Time - 9:45PM</div>
 
           <div class="dt-label">Checkout Time</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value"></div>
+          <div class="dt-value">25 Dec 2026 Time - 11:20AM</div>
+
 
           <div class="dt-label">Checkin Time</div>
           <div class="dt-colon">:</div>
@@ -1104,19 +1125,19 @@
 
           <div class="dt-label">Contact No.</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">00000-00000</div>
+          <div class="dt-value">8617005893</div>
 
           <div class="dt-label">Hostel</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">North Block Demo</div>
+          <div class="dt-value">Boys Studios 13</div>
 
           <div class="dt-label">Room Number</div>
           <div class="dt-colon">:</div>
-          <div class="dt-value">B204-Sample</div>
+          <div class="dt-value">A211-Bed C</div>
         </div>
 
         <p class="slip-note">
-          Note : Sample layout only. Fictional data for CSS spacing and alignment practice.
+          Note : Do not look back after checkout; please proceed forward only
         </p>
       </article>
     </div>
@@ -1276,6 +1297,21 @@
         btn.addEventListener('click', () => {
           showToast(btn.getAttribute('data-toast'));
         });
+      });
+
+      const profilePhotoInput = document.getElementById('profile-photo-input');
+      const profilePhotoPreview = document.getElementById('profile-photo-preview');
+
+      profilePhotoInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          profilePhotoPreview.src = reader.result;
+          profilePhotoPreview.hidden = false;
+        };
+        reader.readAsDataURL(file);
       });
 
       renderBarcode();
